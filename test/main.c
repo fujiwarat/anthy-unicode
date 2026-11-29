@@ -119,7 +119,7 @@ init_lib(int use_utf8)
   anthy_set_logger(log_print, 0);
   if (anthy_init()) {
     printf("failed to init anthy\n");
-    exit(0);
+    exit(EXIT_FAILURE);
   }
   anthy_set_personality("");
 
@@ -395,7 +395,8 @@ main(int argc,char **argv)
   fp = fopen(testdata, "r");
   if (!fp) {
     printf("failed to open %s.\n", testdata);
-    return 0;
+    return EXIT_FAILURE;
+
   }
   free(testdata);
   

@@ -14,7 +14,7 @@ change_endian(struct matrix_image *im)
   }
 }
 
-static void
+static int
 zero_matrix(void)
 {
   struct sparse_matrix *m;
@@ -30,9 +30,10 @@ zero_matrix(void)
   free(mi->image);
   free(mi);
   anthy_sparse_matrix_free(m);
+  return e!= 0;
 }
 
-static void
+static int
 dense_matrix(void)
 {
   int i, j, fail;
@@ -68,14 +69,16 @@ dense_matrix(void)
   free(mi->image);
   free(mi);
   anthy_sparse_matrix_free(m);
+  return fail;
 }
 
 int
 main(int argc, char **argv)
 {
+  int failures;
   (void)argc;
   (void)argv;
-  zero_matrix();
-  dense_matrix();
-  return 0;
+  failures = zero_matrix();
+  failures = dense_matrix();
+  return failures;
 }
