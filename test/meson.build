@@ -26,7 +26,18 @@ test_matrix = executable('test-matrix',
   c_args: ['-DSRCDIR="'+meson.current_source_dir()+'"', '-DTEST_HOME="'+meson.current_build_dir()+'"'],
 )
 
-test('Main anthy tests', anthy, args: ['--all'])
-test('Library load tests', checklib)
-test('Anthy prediction tests', prediction)
+test('Main anthy tests', anthy,
+  args: ['--all'],
+  workdir: meson.current_build_dir(),
+  is_parallel: false,
+)
+test('Library load tests', checklib,
+  workdir: meson.current_build_dir(),
+  is_parallel: false,
+)
+test('Anthy prediction tests', prediction,
+  args: ['あ'],
+  workdir: meson.current_build_dir(),
+  is_parallel: false,
+)
 test('Anthy matrix tests', test_matrix)

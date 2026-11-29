@@ -128,16 +128,19 @@ main(int argc, char **argv)
   printf("checking\n");
   if (init()) {
     printf("fail (init)\n");
-    return 0;
+    return EXIT_FAILURE;
   }
   if (test0()) {
     printf("fail (test0)\n");
+    return EXIT_FAILURE;
   }
   if (test1()) {
     printf("fail (test1)\n");
+    return EXIT_FAILURE;
   }
   if (shake_test("あいうえおかきくけこ")) {
     printf("fail (shake_test)\n");
+    return EXIT_FAILURE;
   }
   printf("done\n");
   return 0;
